@@ -331,8 +331,8 @@
     "jogo/brisa-suave/compilados/floresta-viva-b912e419001d.js",
     "jogo/brisa-suave/compilados/jornada-48969ef72024.js",
     "jogo/brisa-suave/compilados/jornada-f0735967a4de.css",
+    "jogo/brisa-suave/compilados/viva-69c8f2fe3569.css",
     "jogo/brisa-suave/compilados/viva-b5b7e2159529.js",
-    "jogo/brisa-suave/compilados/viva-d9197a030131.css",
     "jogo/brisa-suave/etiquetas.js",
     "jogo/brisa-suave/interface.css",
     "jogo/brisa-suave/transicoes.js",
@@ -512,10 +512,10 @@
     "tela-inicial/nova-versao/sobre.html",
     "tela-inicial/renascimento/creditos.html"
   ],
-  "bytes": 88166997,
+  "bytes": 88171325,
   "generated": [
     "jogo/brisa-suave/compilados/viva-b5b7e2159529.js",
-    "jogo/brisa-suave/compilados/viva-d9197a030131.css",
+    "jogo/brisa-suave/compilados/viva-69c8f2fe3569.css",
     "jogo/brisa-suave/compilados/floresta-viva-b912e419001d.js",
     "jogo/brisa-suave/compilados/floresta-viva-38f408a24b7c.css",
     "jogo/brisa-suave/compilados/jornada-48969ef72024.js",

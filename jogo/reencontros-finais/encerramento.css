@@ -157,7 +157,8 @@
 .memory-primary,
 #final-credits .memory-primary {
   color: #fff3ce;
-  background: url("../../assets/jogo/reencontros-finais/botao-acao.webp") center/100% 100% no-repeat;
+  background: url("../../assets/jogo/reencontros-finais/botao-acao.webp")
+    center/100% 100% no-repeat;
   border: 0;
   border-image: none;
   border-radius: 0;
@@ -195,9 +196,10 @@
   font: 500 14px/1.4 system-ui;
 }
 
-/* Créditos: uma composição com a árvore e o colar; outra com a equipe e ações. */
+/* Créditos: arte inteira à esquerda, equipe e rodapé com áreas próprias. */
 #final-credits.forest-credits {
   width: min(1240px, calc(100vw - 32px));
+  height: min(650px, calc(100dvh - 32px));
   max-width: none;
   max-height: calc(100dvh - 32px);
   padding: 0;
@@ -206,66 +208,73 @@
   background: #f7eac1;
   box-sizing: border-box;
   text-align: left;
-  overflow: auto;
+  overflow: hidden;
   color: #254d34;
 }
 #final-credits[open] {
   display: grid;
-  grid-template-columns: 44% minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 0;
 }
 .credits-landscape {
+  grid-row: 1 / 3;
   margin: 0;
   min-width: 0;
-  min-height: 560px;
-  display: grid;
-  grid-template-rows: auto minmax(180px, 1fr) auto;
-  gap: 12px;
-  padding: 18px;
-  background:
-    linear-gradient(#234b3340, #234b3355),
-    url("../../assets/jogo/reencontros-finais/cenario-final.webp") center/cover;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(145deg, #2c613f, #163e30);
+  border-right: 1px solid #ad9958;
 }
-.credits-landscape header {
-  position: relative;
-  z-index: 1;
+.credits-landscape header.memory-plate {
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
 .credits-landscape header h2 {
   margin: 0;
   font:
-    400 28px/1.15 Lilita,
+    400 30px/1.15 Lilita,
     system-ui;
   color: #fff3ce;
 }
 .credits-picture {
-  min-height: 0;
   position: relative;
+  flex: 0 1 auto;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  min-height: 0;
   overflow: hidden;
-  isolation: isolate;
-}
-.credits-picture::before {
-  content: "";
-  position: absolute;
-  inset: -18px;
-  background: url("../../assets/jogo/reencontros-finais/cenario-final.webp") center/cover;
-  filter: blur(14px);
-  z-index: -1;
+  border: 1px solid #c9ae59;
+  border-radius: 14px;
+  background: #214c34;
 }
 .credits-picture img {
+  display: block;
   width: 100%;
   height: 100%;
-  position: absolute;
-  inset: 0;
   object-fit: contain;
 }
-.credits-amulet {
+.credits-amulet.memory-plate {
+  flex: none;
   display: flex;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
+  padding: 14px 18px;
+  border: 1px solid #bba461;
+  background: #174733;
+  box-shadow: none;
 }
 #final-credits #credits-necklace {
-  width: 80px;
-  height: 120px;
+  width: 76px;
+  height: 118px;
   flex: none;
   float: none;
 }
@@ -276,65 +285,82 @@
 }
 .credits-amulet strong {
   font:
-    400 25px/1.1 Lilita,
+    400 25px/1.15 Lilita,
     system-ui;
 }
 .credits-amulet p {
   margin: 8px 0 0;
-  font: 400 16px/1.3 system-ui;
+  font: 400 15px/1.4 system-ui;
 }
 .credits-copy {
   min-width: 0;
-  padding: 28px;
-  box-sizing: border-box;
+  min-height: 0;
+  padding: 26px 28px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #a48c4f #f7eac1;
 }
 .credits-copy > .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: #77562c;
   font: 700 11px/1.3 system-ui;
 }
 #credits-title {
-  margin: 0 0 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #b39a62;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
   font:
-    400 clamp(26px, 3vw, 40px) / 1.08 Lilita,
+    400 clamp(26px, 2.6vw, 36px) / 1.1 Lilita,
     system-ui;
   color: #254d34;
 }
+#credits-title:focus {
+  /* Recebe foco para anunciar os créditos; não é um campo de formulário. */
+  outline: none;
+}
 .credits-copy > p {
-  font: 400 16px/1.4 system-ui;
-  margin: 0 0 12px;
+  font: 400 15px/1.4 system-ui;
+  margin: 0 0 18px;
 }
 .credits-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
 }
 .credits-team > div {
-  display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid #c5ac73;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #c8b581;
+  border-radius: 12px;
+  background: #fff8df80;
 }
 .credits-team dt {
-  font: 700 10px/1.4 system-ui;
+  font: 700 11px/1.3 system-ui;
   text-transform: uppercase;
   color: #77562c;
 }
 .credits-team dd {
   font:
-    400 21px/1.15 Lilita,
+    400 21px/1.2 Lilita,
     system-ui;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .credits-team small {
   display: block;
-  margin-top: 4px;
-  font: 400 15px/1.2 system-ui;
+  margin-top: 6px;
+  font: 400 13px/1.3 system-ui;
 }
 .credits-technologies {
-  margin: 16px 0;
-  padding: 12px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
   border: 1px solid #a6ae73;
   border-radius: 12px;
   background: #e1e7bb;
@@ -346,32 +372,49 @@
 }
 .credits-technologies p {
   margin: 0;
-  font: 400 14px/1.4 system-ui;
+  font: 400 13px/1.5 system-ui;
+}
+.credits-footer {
+  grid-column: 2;
+  min-width: 0;
+  padding: 8px 28px 22px;
+  background: #f7eac1;
+  border-top: 1px solid #c8b581;
 }
 #final-credits .ra-dialog-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 12px;
   padding: 0;
-  margin: 14px 0;
+  margin: 0 0 10px;
   clear: none;
+}
+#final-credits .ra-dialog-actions > button {
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 22px;
+  font-size: 20px;
 }
 #final-credits #ending-restart {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding-inline: 24px;
+  gap: 6px;
   color: #fff3ce;
   text-shadow: 0 1px 2px #153b29;
 }
+#final-credits .ra-dialog-actions > button:focus-visible {
+  outline: 3px solid #2e7040;
+  outline-offset: 1px;
+}
 .restart-leaf {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   flex: none;
   color: #ffe6a0;
 }
-.credits-copy > .credits-note {
+.credits-footer > .credits-note {
   font: 400 12px/1.4 system-ui;
   text-align: center;
   margin: 0;
@@ -468,90 +511,93 @@
   }
   #final-credits.forest-credits {
     width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
     max-height: calc(100dvh - 20px);
   }
   #final-credits[open] {
-    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
   }
   .credits-landscape {
-    min-height: 0;
-    max-height: calc(100dvh - 26px);
-    gap: 6px;
-    padding: 8px;
-    grid-template-rows: auto minmax(80px, 1fr) auto;
+    padding: 12px;
+    gap: 10px;
   }
   .credits-landscape header h2 {
-    font-size: 20px;
+    font-size: 22px;
   }
   .credits-landscape header p {
-    font-size: 8px;
+    font-size: 9px;
   }
   .credits-copy {
-    max-height: calc(100dvh - 26px);
-    overflow: auto;
-    padding: 14px;
+    padding: 14px 16px 10px;
   }
   #credits-title {
     font-size: 25px;
-    padding-bottom: 8px;
+    margin-bottom: 8px;
   }
   .credits-copy > .eyebrow {
     font-size: 9px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .credits-copy > p {
     font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .credits-team {
+    gap: 8px;
   }
   .credits-team > div {
-    padding: 9px 0;
-    gap: 8px;
-    grid-template-columns: 35% minmax(0, 1fr);
+    padding: 10px;
+    gap: 5px;
   }
   .credits-team dt {
     font-size: 9px;
   }
   .credits-team dd {
-    font-size: 15px;
+    font-size: 16px;
   }
   .credits-team small {
     font-size: 12px;
   }
   .credits-technologies {
-    margin: 10px 0;
-    padding: 8px;
+    margin-top: 10px;
+    padding: 9px 10px;
   }
   .credits-technologies p {
-    font-size: 11px;
+    font-size: 12px;
   }
   #final-credits #credits-necklace {
-    width: 48px;
-    height: 76px;
+    width: 46px;
+    height: 72px;
   }
-  .credits-amulet {
-    gap: 6px;
+  .credits-amulet.memory-plate {
+    gap: 10px;
+    padding: 8px 10px;
   }
   .credits-amulet strong {
     font-size: 18px;
   }
   .credits-amulet p {
     font-size: 11px;
+    margin-top: 4px;
+  }
+  .credits-footer {
+    padding: 6px 16px 8px;
   }
   #final-credits .ra-dialog-actions {
     gap: 8px;
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    background: #f7eac1;
-    padding-block: 8px;
-    margin-bottom: 0;
+    margin-bottom: 4px;
   }
-  #final-credits #ending-restart {
-    gap: 5px;
-    padding-inline: 18px;
+  #final-credits .ra-dialog-actions > button {
+    min-height: 46px;
+    font-size: 16px;
+    padding: 6px 16px;
+  }
+  .credits-footer > .credits-note {
+    font-size: 10px;
   }
   .restart-leaf {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
   .large-text #return-line {
     font-size: 15px;
@@ -562,6 +608,20 @@
   .large-text .credits-copy > p,
   .large-text .credits-technologies p {
     font-size: 15px;
+  }
+}
+@media (orientation: landscape) and (max-width: 650px) {
+  #final-credits .ra-dialog-actions > button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  #final-credits #ending-restart {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  #final-credits .restart-leaf {
+    width: 16px;
+    height: 16px;
   }
 }
 @media (orientation: portrait) {
@@ -634,34 +694,74 @@
   }
   #final-credits[open] {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #final-credits.forest-credits {
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    width: calc(100vw - 24px);
   }
   .credits-landscape {
-    min-height: 380px;
-    grid-template-rows: auto minmax(160px, 1fr) auto;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 12px;
-    gap: 8px;
+    gap: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #ad9958;
+  }
+  .credits-landscape header {
+    grid-column: 1 / -1;
   }
   .credits-landscape header h2 {
     font-size: 24px;
   }
-  .credits-copy {
-    padding: 18px;
+  .credits-picture {
+    align-self: center;
   }
-  .credits-amulet {
-    padding: 8px 12px;
+  .credits-amulet.memory-plate {
+    gap: 6px;
+    padding: 6px;
+    border-radius: 10px;
   }
   #final-credits #credits-necklace {
-    width: 52px;
-    height: 80px;
+    width: 38px;
+    height: 64px;
   }
   .credits-amulet strong {
-    font-size: 22px;
+    font-size: 17px;
   }
-  .credits-team > div {
-    grid-template-columns: 34% minmax(0, 1fr);
+  .credits-amulet p {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .credits-copy {
+    padding: 16px;
+  }
+  #credits-title {
+    font-size: 27px;
+  }
+  .credits-team {
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
+  .credits-team > div {
+    padding: 12px;
+    gap: 5px;
+  }
   .credits-team dd {
-    font-size: 18px;
+    font-size: 19px;
+  }
+  .credits-footer {
+    grid-column: 1;
+    padding: 8px 12px 12px;
+  }
+  #final-credits .ra-dialog-actions {
+    gap: 8px;
+  }
+  #final-credits .ra-dialog-actions > button {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 6px 14px;
   }
 }

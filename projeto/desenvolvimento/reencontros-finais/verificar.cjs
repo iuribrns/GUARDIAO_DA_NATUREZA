@@ -32,6 +32,8 @@ async function waitScene(f, index) {
       [1920, 720, false],
       [844, 390, false],
       [740, 320, false],
+      [568, 320, false],
+      [640, 280, true],
       [390, 844, false],
       [844, 390, true],
     ]) {
@@ -182,22 +184,50 @@ async function waitScene(f, index) {
       await f.locator("#final-credits").waitFor();
       await f.locator(".credits-picture img").evaluate((e) => e.decode());
       const layout = await f.evaluate(() => {
-        const d = document.getElementById("final-credits");
+        const d = document.getElementById("final-credits"),
+          copy = d.querySelector(".credits-copy"),
+          footer = d.querySelector(".credits-footer"),
+          rect = d.getBoundingClientRect();
         return {
           top: d.scrollTop,
           focus: document.activeElement.id,
-          noHorizontalOverflow: d.scrollWidth <= d.clientWidth + 1,
-          actionsVisible:
-            innerHeight > innerWidth ||
-            [...d.querySelectorAll(".ra-dialog-actions button")].every((b) => {
-              const r = b.getBoundingClientRect();
-              return (
-                r.top >= 0 &&
-                r.bottom <= innerHeight + 1 &&
-                r.width >= 44 &&
-                r.height >= 44
-              );
-            }),
+          noHorizontalOverflow:
+            d.scrollWidth <= d.clientWidth + 1 &&
+            copy.scrollWidth <= copy.clientWidth + 1,
+          contained:
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= innerHeight + 1 &&
+            rect.right <= innerWidth + 1 &&
+            d.scrollHeight <= d.clientHeight + 1,
+          footerSeparate:
+            copy.getBoundingClientRect().bottom <=
+            footer.getBoundingClientRect().top + 1,
+          teamTextFits: [
+            ...d.querySelectorAll(".credits-team dt,.credits-team dd"),
+          ].every((e) => {
+            const r = e.getBoundingClientRect(),
+              card = e.parentElement.getBoundingClientRect();
+            return (
+              r.left >= card.left &&
+              r.right <= card.right + 1 &&
+              r.bottom <= card.bottom + 1 &&
+              e.scrollWidth <= e.clientWidth + 1
+            );
+          }),
+          artFit: getComputedStyle(d.querySelector(".credits-picture img"))
+            .objectFit,
+          actionsVisible: [
+            ...d.querySelectorAll(".ra-dialog-actions button"),
+          ].every((b) => {
+            const r = b.getBoundingClientRect();
+            return (
+              r.top >= 0 &&
+              r.bottom <= innerHeight + 1 &&
+              r.width >= 44 &&
+              r.height >= 44
+            );
+          }),
         };
       });
       assert.equal(
@@ -207,9 +237,28 @@ async function waitScene(f, index) {
       );
       assert.equal(layout.focus, "credits-title");
       assert.ok(
-        layout.noHorizontalOverflow && layout.actionsVisible,
+        layout.noHorizontalOverflow &&
+          layout.actionsVisible &&
+          layout.contained &&
+          layout.footerSeparate &&
+          layout.teamTextFits &&
+          layout.artFit === "contain",
         JSON.stringify({ w, h, quiet, ...layout }),
       );
+      for (const row of await f
+        .locator(".credits-team > div,.credits-technologies")
+        .all()) {
+        await row.scrollIntoViewIfNeeded();
+        assert.ok(
+          await row.evaluate((e) => {
+            const r = e.getBoundingClientRect(),
+              view = e.closest(".credits-copy").getBoundingClientRect();
+            return r.top >= view.top - 1 && r.bottom <= view.bottom + 1;
+          }),
+          "todos os créditos acessíveis na rolagem interna, sem cobrir os botões",
+        );
+      }
+      await f.locator(".credits-copy").evaluate((e) => (e.scrollTop = 0));
       const text = await f.locator("#final-credits").textContent();
       for (const n of [
         "Iuri Barroso Nascimento",
@@ -254,7 +303,9 @@ async function waitScene(f, index) {
         "não carrega sprites sobre as cenas completas",
       );
       assert.ok(
-        requests.some((u) => u.endsWith("/assets/jogo/reencontros-finais/rio.webp")),
+        requests.some((u) =>
+          u.endsWith("/assets/jogo/reencontros-finais/rio.webp"),
+        ),
         "próxima arte preparada",
       );
       await re.evaluate(() => VivaFinal.start());
