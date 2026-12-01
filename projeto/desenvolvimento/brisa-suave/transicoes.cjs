@@ -11,7 +11,12 @@ function page(url, storage = new Map()) {
   class Element {
     constructor() {
       this.className = "";
-      this.style = { setProperty() {} };
+      const properties = new Map();
+      this.style = {
+        setProperty: (key, value) => properties.set(key, value),
+        getPropertyValue: (key) => properties.get(key) || "",
+      };
+      this.tip = { textContent: "" };
       this.dataset = {};
       this.classList = {
         add: (...xs) => {
@@ -29,11 +34,15 @@ function page(url, storage = new Map()) {
     }
     setAttribute() {}
     append() {}
+    querySelector(selector) {
+      return selector === ".gn-tip" ? this.tip : null;
+    }
   }
   const w = {
     URL,
     console,
     Date: { now: () => now },
+    performance: { now: () => now },
     location: new URL(url),
     sessionStorage: {
       setItem: (k, v) => storage.set(k, v),
@@ -64,6 +73,7 @@ function page(url, storage = new Map()) {
         src: "https://example.org/jogo/brisa-suave/transicoes.js",
       },
       body: new Element(),
+      head: new Element(),
       createElement: () => new Element(),
       addEventListener: (event, cb) => (listeners[event] ??= []).push(cb),
       dispatchEvent() {},
@@ -119,6 +129,8 @@ function page(url, storage = new Map()) {
 (async () => {
   const p = page("https://example.org/jogo/viva/index.html");
   p.emit("DOMContentLoaded");
+  assert.equal(p.w.VivaTransicao.state().cover, 650);
+  assert.equal(p.w.VivaTransicao.state().reveal, 850);
   assert.equal(
     p.w.VivaTransicao.state().busy,
     false,
@@ -137,6 +149,7 @@ function page(url, storage = new Map()) {
   assert.equal(changes, 1);
   assert.equal(p.w.VivaTransicao.state().busy, false);
   const target = "https://example.org/jogo/jornada/index.html?fase=2";
+  p.emit("pointerdown", { clientX: 181, clientY: 72 });
   const leaving = p.w.VivaTransicao.run(
     () => {
       changes++;
@@ -145,6 +158,10 @@ function page(url, storage = new Map()) {
   );
   await p.advance(1000);
   await leaving;
+  const handoff = JSON.parse(p.storage.get("guardiao.passagem.v2"));
+  assert.equal(handoff.ox, "181px");
+  assert.equal(handoff.oy, "72px");
+  assert.ok(handoff.tip.length > 0, "dica acompanha a mesma cena na chegada");
   assert.equal(
     p.w.VivaTransicao.state().busy,
     true,

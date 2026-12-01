@@ -68,7 +68,7 @@ fs.mkdirSync(out, { recursive: true });
                 setTimeout(() => {
                   samples.push({
                     transform: getComputedStyle(
-                      document.querySelector("#leaf-transition .grove-leaf"),
+                      document.querySelector("#gn .gn-leaf"),
                     ).transform,
                     hash: location.hash,
                   });
@@ -81,11 +81,7 @@ fs.mkdirSync(out, { recursive: true });
       });
       await p.click("#play-game");
       const samples = await p.evaluate(() => window.transitionSamples);
-      assert.equal(
-        await p.locator("#leaf-transition").count(),
-        1,
-        "uma única passagem",
-      );
+      assert.equal(await p.locator("#gn").count(), 1, "uma única passagem");
       assert.equal(
         await p
           .locator(".grove-half, .transition-canopy, .view.entering")
@@ -195,9 +191,7 @@ fs.mkdirSync(out, { recursive: true });
       await p.click("#pausa");
       await p.getByRole("button", { name: "Continuar", exact: true }).click();
       assert.equal(
-        await p
-          .locator("#leaf-transition")
-          .evaluate((e) => getComputedStyle(e).visibility),
+        await p.locator("#gn").evaluate((e) => getComputedStyle(e).visibility),
         "hidden",
       );
       assert.deepEqual(errors, []);

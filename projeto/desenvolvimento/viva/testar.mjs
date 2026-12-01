@@ -40,6 +40,7 @@ try {
     "projeto/desenvolvimento/reencontro/flora.cjs",
     "projeto/desenvolvimento/brisa-suave/transicoes.cjs",
     "projeto/desenvolvimento/brisa-suave/carregamento.cjs",
+    "projeto/desenvolvimento/brisa-suave/portal.cjs",
     "projeto/desenvolvimento/arte-viva/personagens.cjs",
     "projeto/desenvolvimento/validacao/jogo/viva/validacao/interface.cjs",
     "projeto/desenvolvimento/trilhas-vivas/interface.cjs",
@@ -94,6 +95,7 @@ try {
         process.execPath,
         file.endsWith("tela-fixa/verificar.cjs") ||
           file.endsWith("brisa-suave/carregamento.cjs") ||
+          file.endsWith("brisa-suave/portal.cjs") ||
           file.endsWith("mapa-hud/verificar.cjs") ||
           file.endsWith("cinematica/verificar.cjs") ||
           file.endsWith("reencontros-finais/verificar.cjs") ||
