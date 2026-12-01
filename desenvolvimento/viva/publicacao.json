@@ -40,12 +40,12 @@
     "jogo/bosque-vivo/trajes.js",
     "jogo/bosque-vivo/vegetacao.js",
     "jogo/brisa-suave/carregamento.js",
-    "jogo/brisa-suave/compilados/floresta-viva-4175bcdd97dc.js",
-    "jogo/brisa-suave/compilados/floresta-viva-8ad078636523.css",
-    "jogo/brisa-suave/compilados/jornada-1c59734aef02.css",
-    "jogo/brisa-suave/compilados/jornada-2d80a0a8ae6c.js",
-    "jogo/brisa-suave/compilados/viva-8c82b8a2b8eb.js",
-    "jogo/brisa-suave/compilados/viva-f44b5078ca23.css",
+    "jogo/brisa-suave/compilados/floresta-viva-7c3f0b35b968.css",
+    "jogo/brisa-suave/compilados/floresta-viva-8c080e1dff77.js",
+    "jogo/brisa-suave/compilados/jornada-843d70c70b55.js",
+    "jogo/brisa-suave/compilados/jornada-e7536ac65ae9.css",
+    "jogo/brisa-suave/compilados/viva-180994308b2d.css",
+    "jogo/brisa-suave/compilados/viva-29662917b5df.js",
     "jogo/brisa-suave/etiquetas.js",
     "jogo/brisa-suave/interface.css",
     "jogo/brisa-suave/transicoes.js",
@@ -496,13 +496,13 @@
     "tela-inicial/renascimento/interacoes.js",
     "tela-inicial/renascimento/rustico.css"
   ],
-  "bytes": 86885616,
+  "bytes": 86897310,
   "generated": [
-    "jogo/brisa-suave/compilados/viva-8c82b8a2b8eb.js",
-    "jogo/brisa-suave/compilados/viva-f44b5078ca23.css",
-    "jogo/brisa-suave/compilados/floresta-viva-4175bcdd97dc.js",
-    "jogo/brisa-suave/compilados/floresta-viva-8ad078636523.css",
-    "jogo/brisa-suave/compilados/jornada-2d80a0a8ae6c.js",
-    "jogo/brisa-suave/compilados/jornada-1c59734aef02.css"
+    "jogo/brisa-suave/compilados/viva-29662917b5df.js",
+    "jogo/brisa-suave/compilados/viva-180994308b2d.css",
+    "jogo/brisa-suave/compilados/floresta-viva-8c080e1dff77.js",
+    "jogo/brisa-suave/compilados/floresta-viva-7c3f0b35b968.css",
+    "jogo/brisa-suave/compilados/jornada-843d70c70b55.js",
+    "jogo/brisa-suave/compilados/jornada-e7536ac65ae9.css"
   ]
 }

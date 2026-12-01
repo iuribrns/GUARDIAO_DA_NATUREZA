@@ -54,19 +54,20 @@ fs.mkdirSync(artifacts, { recursive: true });
       assert.ok(
         (await p.evaluate(() => VivaFolhas.state())).burstCount > start,
       );
+      const timing = await p.evaluate(() => VivaTransicao.state());
       const before = Date.now();
       await p.click("#play-game");
       await p.waitForTimeout(350);
       assert.equal(await p.evaluate(() => location.hash), "");
       await p.waitForFunction(() => document.body.dataset.view === "mapa");
       assert.ok(
-        Date.now() - before >= 550,
+        Date.now() - before >= timing.cover,
         "a cobertura deve ser visível antes da troca",
       );
       await p.waitForFunction(() => !VivaTransicao.state().busy);
       assert.ok(
-        Date.now() - before >= 1200,
-        "travessia deve durar ao menos 1,2 s",
+        Date.now() - before >= timing.cover + timing.reveal,
+        "travessia respeita o fechamento e a abertura configurados",
       );
       const url = p.url();
       await p.click("#map-backpack");

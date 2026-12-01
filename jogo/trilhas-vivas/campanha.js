@@ -1631,7 +1631,13 @@
     ctx.restore();
     document.body.classList.toggle(
       "near-hud",
-      view.w < 700 && player.y * s + oy < 170,
+      view.w < 700 &&
+        GuardiaoEtiquetas.occludesHud(
+          player.x * s + ox,
+          (player.y - ui.height()) * s + oy,
+          22 * s,
+          83 * s,
+        ),
     );
     if ($("vitoria").open) drawCelebration();
   }

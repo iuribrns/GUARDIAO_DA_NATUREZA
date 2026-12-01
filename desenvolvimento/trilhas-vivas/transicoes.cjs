@@ -56,7 +56,31 @@ fs.mkdirSync(out, { recursive: true });
       assert.ok(
         await p.evaluate((n) => VivaFolhas.state().burstCount > n, burst),
       );
+      // Sample on the browser clock: protocol calls can take longer than the
+      // covering animation when several browser suites run together.
+      await p.evaluate(() => {
+        window.transitionSamples = new Promise((resolve) => {
+          document.querySelector("#play-game").addEventListener(
+            "click",
+            () => {
+              const samples = [];
+              for (const delay of [100, 280])
+                setTimeout(() => {
+                  samples.push({
+                    transform: getComputedStyle(
+                      document.querySelector("#leaf-transition .grove-leaf"),
+                    ).transform,
+                    hash: location.hash,
+                  });
+                  if (samples.length === 2) resolve(samples);
+                }, delay);
+            },
+            { once: true },
+          );
+        });
+      });
       await p.click("#play-game");
+      const samples = await p.evaluate(() => window.transitionSamples);
       assert.equal(
         await p.locator("#leaf-transition").count(),
         1,
@@ -69,18 +93,12 @@ fs.mkdirSync(out, { recursive: true });
         0,
         "efeitos antigos removidos",
       );
-      await p.waitForTimeout(100);
-      const a = await p
-        .locator("#leaf-transition .grove-leaf")
-        .first()
-        .evaluate((e) => getComputedStyle(e).transform);
-      await p.waitForTimeout(180);
-      const z = await p
-        .locator("#leaf-transition .grove-leaf")
-        .first()
-        .evaluate((e) => getComputedStyle(e).transform);
-      assert.notEqual(a, z, "folhas avançam suavemente entre quadros");
-      assert.equal(new URL(p.url()).hash, "");
+      assert.notEqual(
+        samples[0].transform,
+        samples[1].transform,
+        "folhas avançam suavemente entre quadros",
+      );
+      assert.equal(samples[1].hash, "", "a tela só muda depois da cobertura");
       await p.waitForURL("**/#mapa");
       await p.waitForFunction(
         () => document.body.dataset.transition === "pronta",

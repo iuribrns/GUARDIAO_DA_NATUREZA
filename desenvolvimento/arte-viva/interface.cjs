@@ -105,8 +105,9 @@ fs.mkdirSync(out, { recursive: true });
       await p.goto(new URL("../floresta-viva/index.html", base).href);
       await p.waitForFunction(() => window.GuardiaoFloresta?.estado().ready);
       await p.waitForTimeout(900);
-      await p.clock.install();
-      await p.clock.pauseAt(new Date());
+      // Keep the target ahead of the installed clock, even with a busy runner.
+      await p.clock.install({ time: new Date(0) });
+      await p.clock.pauseAt(new Date(60000));
       await p.evaluate(async () => {
         document.querySelectorAll("dialog[open]").forEach((e) => e.close());
         document.querySelector("#colar-cena")?.remove();

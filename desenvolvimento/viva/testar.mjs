@@ -67,6 +67,7 @@ try {
     "desenvolvimento/cinematica/verificar.cjs",
     "desenvolvimento/reencontros-finais/verificar.cjs",
     "desenvolvimento/remodelacao/verificar.cjs",
+    "desenvolvimento/revisao-total/controles.cjs",
   ];
   const resume = process.argv
     .find((arg) => arg.startsWith("--from="))
@@ -94,7 +95,8 @@ try {
           file.endsWith("cinematica/verificar.cjs") ||
           file.endsWith("reencontros-finais/verificar.cjs") ||
           file.endsWith("validacao/subpasta.cjs") ||
-          file.endsWith("remodelacao/verificar.cjs")
+          file.endsWith("remodelacao/verificar.cjs") ||
+          file.endsWith("revisao-total/controles.cjs")
           ? [file]
           : [
               "--require",

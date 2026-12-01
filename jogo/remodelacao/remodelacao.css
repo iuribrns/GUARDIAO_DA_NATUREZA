@@ -1,3 +1,73 @@
+.hud-scroll-content {
+  display: contents;
+}
+/* Barras do navegador podem reduzir a área útil para menos de 300px. */
+@media (orientation: landscape) and (max-height: 360px) {
+  body #jogo {
+    min-height: 0;
+    height: 100dvh;
+    touch-action: manipulation;
+  }
+  body #jogo :is(#cenario, #joystick, .actions) {
+    touch-action: none;
+  }
+  body #jogo :is(.mission, .missions).hud-kit {
+    /* Espaço também para o joystick ampliado nas preferências. */
+    max-height: calc(100dvh - 146px);
+    overflow: visible !important;
+    padding: 8px 10px !important;
+  }
+  body #jogo .hud-scroll-content {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: inherit;
+    gap: inherit;
+    min-width: 0;
+    max-height: calc(100dvh - 162px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  body #jogo .mission.hud-kit:not(.expanded) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body #jogo .missions.hud-kit:not(.expanded) #goals {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  body #jogo .hud-kit:not(.expanded) .goal {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center !important;
+    min-height: 44px !important;
+    font-size: 10px;
+    gap: 3px !important;
+  }
+  body #jogo .hud-kit:not(.expanded) .goal strong {
+    font-size: 13px !important;
+  }
+  body #jogo .hud-kit:not(.expanded) .goal-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body #jogo .hud-kit .current-care {
+    font-size: 11px !important;
+    line-height: 1.25;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  body #jogo .hud-kit:not(.expanded) .goal-label[data-short]::before {
+    white-space: nowrap;
+  }
+  body #jogo .mission.hud-kit:not(.expanded) .goal-label[data-short]::before {
+    margin-right: 3px;
+  }
+}
 /* The supplied emblems already contain their own wooden and gold rim. */
 .remodel-icon {
   display: inline-block;
