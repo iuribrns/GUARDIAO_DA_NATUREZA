@@ -812,6 +812,16 @@
     tone(1047);
   }
   function showVictory() {
+    if (id === 3 && !$("save-state").textContent) {
+      let stored = false;
+      try {
+        stored =
+          JSON.parse(localStorage.getItem(KEY) || "null")?.completed === true;
+      } catch {}
+      $("save-state").textContent = stored
+        ? "Sua conquista está guardada neste navegador."
+        : "Sua conquista vale nesta aba. O navegador não permitiu salvar.";
+    }
     $("victory-stats").innerHTML = data.goals
       .map(
         ([type, label, total]) =>

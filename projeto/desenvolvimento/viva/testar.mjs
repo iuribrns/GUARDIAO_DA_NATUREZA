@@ -46,7 +46,9 @@ try {
     "projeto/desenvolvimento/trilhas-vivas/nativo.cjs",
     "projeto/desenvolvimento/trilhas-vivas/rotas.cjs",
     "projeto/desenvolvimento/trilhas-vivas/transicoes.cjs",
-    ...(production ? ["projeto/desenvolvimento/validacao/jogo/viva/validacao/subpasta.cjs"] : []),
+    ...(production
+      ? ["projeto/desenvolvimento/validacao/jogo/viva/validacao/subpasta.cjs"]
+      : []),
     "projeto/desenvolvimento/arte-viva/interface.cjs",
     "projeto/desenvolvimento/mapa-ferido/verificar.cjs",
     "projeto/desenvolvimento/mapa-hud/verificar.cjs",
@@ -68,6 +70,7 @@ try {
     "projeto/desenvolvimento/reencontros-finais/verificar.cjs",
     "projeto/desenvolvimento/remodelacao/verificar.cjs",
     "projeto/desenvolvimento/revisao-total/controles.cjs",
+    "projeto/desenvolvimento/conclusao-fauna/verificar.cjs",
   ];
   const resume = process.argv
     .find((arg) => arg.startsWith("--from="))
@@ -96,7 +99,8 @@ try {
           file.endsWith("reencontros-finais/verificar.cjs") ||
           file.endsWith("validacao/subpasta.cjs") ||
           file.endsWith("remodelacao/verificar.cjs") ||
-          file.endsWith("revisao-total/controles.cjs")
+          file.endsWith("revisao-total/controles.cjs") ||
+          file.endsWith("conclusao-fauna/verificar.cjs")
           ? [file]
           : [
               "--require",

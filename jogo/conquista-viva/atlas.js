@@ -131,3 +131,52 @@ window.ConquistaAtlas = {
     bounds: [72, 36, 1629, 149],
   },
 };
+
+// Kit da conclusão do Resgate da Fauna; as imagens só são carregadas na vitória.
+Object.assign(window.ConquistaAtlas, {
+  "fauna-pata": {
+    file: "../../assets/jogo/conclusao-fauna/pata.webp",
+    size: [320, 320],
+    bounds: [14, 12, 292, 295],
+  },
+  marina: {
+    file: "../../assets/jogo/conclusao-fauna/marina.webp",
+    size: [445, 724],
+    bounds: [17, 26, 410, 651],
+  },
+  "fauna-kai": {
+    file: "../../assets/jogo/conclusao-fauna/kai.webp",
+    size: [724, 724],
+    bounds: [182, 7, 447, 694],
+  },
+  "fauna-flora": {
+    file: "../../assets/jogo/conclusao-fauna/flora.webp",
+    size: [724, 724],
+    bounds: [166, 181, 382, 308],
+  },
+  "fauna-titulo": {
+    file: "../../assets/jogo/conclusao-fauna/faixa-titulo.webp",
+    size: [1216, 207],
+    bounds: [0, 0, 1216, 207],
+  },
+  "fauna-chave": {
+    file: "../../assets/jogo/conclusao-fauna/chave.webp",
+    size: [320, 320],
+    bounds: [39, 27, 241, 281],
+  },
+  "cenario-3": {
+    file: "../../assets/jogo/conclusao-fauna/cenario-fauna.webp",
+    size: [1672, 941],
+    bounds: [0, 0, 1672, 941],
+  },
+  "fauna-stat": {
+    file: "../../assets/jogo/conclusao-fauna/cartao-estatistica.webp",
+    size: [1208, 263],
+    bounds: [0, 0, 1208, 263],
+  },
+  "fauna-avancar": {
+    file: "../../assets/jogo/conclusao-fauna/botao-acao.webp",
+    size: [931, 233],
+    bounds: [1, 1, 930, 231],
+  },
+});
