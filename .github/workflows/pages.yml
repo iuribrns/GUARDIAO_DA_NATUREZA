@@ -23,11 +23,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            .github
-            assets
-            desenvolvimento
-            jogo
-            tela-inicial
+            /*
+            !/assets/historico/
+            !/projeto/arquivo/
+            !/projeto/documentacao/
+            !/projeto/entregas/
+          sparse-checkout-cone-mode: false
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:

@@ -1,6 +1,6 @@
 /* Composição em paisagem; arte preservada sem esticar os personagens. */
 .backdrop {
-  background-image: url("../arte-viva/assets/inicio.webp");
+  background-image: url("../../assets/jogo/arte-viva/inicio.webp");
   background-position: center;
   background-size: cover;
 }
@@ -20,7 +20,7 @@
   min-height: 0;
   border: 0 !important;
   box-shadow: none !important;
-  background: transparent url("assets/botao.webp") center/100% 100% no-repeat !important;
+  background: transparent url("../../assets/jogo/viva/botao.webp") center/100% 100% no-repeat !important;
   padding: 15px 12%;
   font-family: Lilita, system-ui;
   font-weight: 400;
@@ -165,7 +165,7 @@ a {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: transparent url("assets/botao.webp") center/100% 100% no-repeat;
+  background: transparent url("../../assets/jogo/viva/botao.webp") center/100% 100% no-repeat;
   padding: 24px 77px 24px 39px;
   min-height: 82px;
 }
@@ -192,7 +192,7 @@ a {
   max-width: 26vw;
   border: 0 !important;
   border-radius: 0 !important;
-  background: transparent url("assets/botao.webp") center/100% 100% no-repeat !important;
+  background: transparent url("../../assets/jogo/viva/botao.webp") center/100% 100% no-repeat !important;
   box-shadow: none !important;
   padding: 16px 22px;
   color: #fff0bf;
@@ -255,7 +255,7 @@ a {
 .journal-friends {
   background:
     linear-gradient(#416b41d9, #214c36f5),
-    url("assets/encontros.webp") 100% 100%/200% 300%;
+    url("../../assets/jogo/viva/encontros.webp") 100% 100%/200% 300%;
   display: flex;
   flex-direction: column;
   justify-content: center;

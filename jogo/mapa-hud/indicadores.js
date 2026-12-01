@@ -1,8 +1,8 @@
 "use strict";
 (() => {
-  const base = new URL("assets/", document.currentScript.src),
+  const base = new URL("../../assets/jogo/mapa-hud/", document.currentScript.src),
     shared = new URL(
-      "../remodelacao/assets/icones/",
+      "../../assets/jogo/remodelacao/icones/",
       document.currentScript.src,
     ),
     symbols = ["fogo", "agua", "pata", "cuidar", "solar"],

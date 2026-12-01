@@ -5,7 +5,7 @@
     data = window.GuardiaoFasesJogaveis[id];
   if (!data || !window.GuardiaoProgresso.unlocked(id)) {
     $("loading").innerHTML =
-      'Esta região vem depois da missão anterior.<br><a href="../../tela-inicial/nova-versao/aventura.html">Voltar ao mapa</a>';
+      'Esta região vem depois da missão anterior.<br><a href="../tela-inicial/nova-versao/aventura.html">Voltar ao mapa</a>';
     return;
   }
   const KEY = "guardiao.jornada.fase." + id + ".v1",
@@ -822,7 +822,7 @@
       "Fragmento " + data.colorName + " conquistado!";
     $("reward-label").style.color = data.color;
     $("next-phase").href =
-      "../../tela-inicial/nova-versao/aventura.html?restaurar=" +
+      "../tela-inicial/nova-versao/aventura.html?restaurar=" +
       id +
       "&destino=" +
       (id < 5 ? id + 1 : "creditos");

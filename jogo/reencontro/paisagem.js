@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const base = new URL("assets/", document.currentScript.src);
+  const base = new URL("../../assets/jogo/reencontro/", document.currentScript.src);
   const canvas = (w, h) => {
     const c = document.createElement("canvas");
     c.width = w;
@@ -52,9 +52,9 @@
       im.fetchPriority = state === "antes" ? "high" : "low";
       im.src = new URL(
         (this.name === "mapa"
-          ? "../../" +
+          ? "../" +
             (state === "antes" ? "mapa-ferido" : "arte-viva") +
-            "/assets/"
+            "/"
           : "") +
           this.name +
           "-" +

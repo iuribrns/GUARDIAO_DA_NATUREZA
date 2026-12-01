@@ -1,6 +1,6 @@
 /* Acabamento ilustrado: arte original, molduras próprias e conteúdo independente. */
 :root {
-  --arte-plaque: url("assets/botao.webp");
+  --arte-plaque: url("../../assets/jogo/arte-viva/botao.webp");
   --arte-ink: #344b31;
 }
 #home-ambience {
@@ -131,7 +131,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   background-color: #208eaa;
   background-image:
     radial-gradient(ellipse at center, #80d1cf33, #175d7c55),
-    url("../mapa-ferido/assets/mapa-antes.webp");
+    url("../../assets/jogo/mapa-ferido/mapa-antes.webp");
   background-size: cover;
   background-position: center;
 }
@@ -146,7 +146,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   inset: -22px;
   background:
     linear-gradient(#185a6b44, #163e5655),
-    url("../mapa-ferido/assets/mapa-antes.webp") center/cover;
+    url("../../assets/jogo/mapa-ferido/mapa-antes.webp") center/cover;
   filter: blur(14px);
   pointer-events: none;
 }
@@ -154,7 +154,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   z-index: 1;
 }
 .map-title-plaque {
-  background: transparent url("assets/titulo.webp") center/100% 100% no-repeat;
+  background: transparent url("../../assets/jogo/arte-viva/titulo.webp") center/100% 100% no-repeat;
   width: clamp(340px, 43vw, 540px);
   min-height: 98px;
   padding: 34px 75px 18px 46px;
@@ -183,7 +183,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   justify-content: center !important;
   gap: 0 !important;
   padding: 23px 20px 13px 42px !important;
-  background: transparent url("assets/regiao.webp") center/100% 100% no-repeat !important;
+  background: transparent url("../../assets/jogo/arte-viva/regiao.webp") center/100% 100% no-repeat !important;
   opacity: 1 !important;
 }
 .map-hotspot .map-region-name {
@@ -289,7 +289,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   color: var(--arte-ink);
   background-image:
     linear-gradient(110deg, #fff4d83d, #f7e7bb33),
-    url("../encontros-da-floresta/assets/papel.svg");
+    url("../../assets/jogo/encontros-da-floresta/papel.svg");
   background-size: auto, 210px;
 }
 .journal-heading h1,
@@ -368,7 +368,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
   border-radius: 25px;
   background:
     linear-gradient(120deg, #fff2d2b0, #f3e1b5b0),
-    url("../encontros-da-floresta/assets/papel.svg");
+    url("../../assets/jogo/encontros-da-floresta/papel.svg");
   background-size: auto, 200px;
   box-shadow:
     inset 0 0 0 2px #edc67e,
@@ -446,7 +446,7 @@ body #jogo .top-actions button.ra-world-icon > svg.nature-symbol {
     0 15px 60px #071d1fa0;
   background:
     linear-gradient(110deg, #fff5d940, #ecd49e55),
-    url("../encontros-da-floresta/assets/papel.svg");
+    url("../../assets/jogo/encontros-da-floresta/papel.svg");
   background-size: auto, 200px;
   gap: 12px 28px;
 }

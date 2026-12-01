@@ -1,7 +1,7 @@
 "use strict";
 window.BrisaSuaveAtlas = {
   flora: {
-    file: "assets/flora.webp",
+    file: "../../assets/jogo/brisa-suave/flora.webp",
     width: 2048,
     height: 1280,
     rows: 5,
@@ -71,7 +71,7 @@ window.BrisaSuaveAtlas = {
     ],
   },
   protecao: {
-    file: "assets/protecao.webp",
+    file: "../../assets/jogo/brisa-suave/protecao.webp",
     width: 1536,
     height: 1280,
     rows: 5,
@@ -121,7 +121,7 @@ window.BrisaSuaveAtlas = {
     ],
   },
   rio: {
-    file: "assets/rio.webp",
+    file: "../../assets/jogo/brisa-suave/rio.webp",
     width: 1024,
     height: 2048,
     rows: 8,
@@ -283,7 +283,7 @@ window.BrisaSuaveAtlas = {
     ],
   },
   parado: {
-    file: "assets/parado.webp",
+    file: "../../assets/jogo/brisa-suave/parado.webp",
     width: 1280,
     height: 1280,
     rows: 5,

@@ -24,7 +24,7 @@
       Array.from(
         { length: 8 },
         (_, i) =>
-          `<img class="grove-leaf" src="${new URL("assets/folha-" + (i % 3) + ".webp", base)}" alt="" style="--i:${i};--x:${10 + ((i * 31) % 80)}%;--y:${8 + ((i * 23) % 84)}%;--angle:${i * 47}deg">`,
+          `<img class="grove-leaf" src="${new URL("../../assets/jogo/trilhas-vivas/folha-" + (i % 3) + ".webp", base)}" alt="" style="--i:${i};--x:${10 + ((i * 31) % 80)}%;--y:${8 + ((i * 23) % 84)}%;--angle:${i * 47}deg">`,
       ).join("") +
       '<span class="grove-loading">Preparando a próxima trilha<span aria-hidden="true">• • •</span></span>';
     el.style.setProperty("--passagem-fechar", cover + "ms");

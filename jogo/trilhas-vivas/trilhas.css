@@ -85,7 +85,7 @@
   align-items: center;
   justify-content: center;
   gap: 15px;
-  background: url("../viva/assets/botao.webp") center/100% 100% no-repeat;
+  background: url("../../assets/jogo/viva/botao.webp") center/100% 100% no-repeat;
   pointer-events: none;
 }
 .home-menu a:nth-child(2) .drifting-face {
@@ -101,7 +101,7 @@
 }
 
 .map-hotspot {
-  background: transparent url("../viva/assets/botao.webp") center/100% 100%
+  background: transparent url("../../assets/jogo/viva/botao.webp") center/100% 100%
     no-repeat !important;
   border: 0 !important;
   border-radius: 20px !important;

@@ -4,11 +4,11 @@
     atlas = BrisaSuaveAtlas,
     base = new URL("./", document.currentScript.src);
   Object.assign(BosqueKaiAtlas.protecao, atlas.protecao, {
-    file: "../brisa-suave/assets/protecao.webp",
+    file: "../../assets/jogo/brisa-suave/protecao.webp",
   });
   const previousUniform = BosqueKai.uniformMarkup;
   const uniformImage = () =>
-    `<img class="bosque-uniform" src="${new URL("assets/traje-rio-mini.webp", base)}" alt="" width="120" height="160" style="object-fit:contain">`;
+    `<img class="bosque-uniform" src="${new URL("../../assets/jogo/brisa-suave/traje-rio-mini.webp", base)}" alt="" width="120" height="160" style="object-fit:contain">`;
   BosqueKai.uniformMarkup = (name) =>
     name === "protecao" ? uniformImage() : previousUniform?.(name) || "";
   if (window.BrisaArte) {
@@ -16,7 +16,7 @@
     BrisaArte.markup = (name) =>
       name === "protecao" ? uniformImage() : priorMarkup(name);
   }
-  A.atlas.flora = { ...atlas.flora, file: "../brisa-suave/assets/flora.webp" };
+  A.atlas.flora = { ...atlas.flora, file: "../../assets/jogo/brisa-suave/flora.webp" };
   // Cinco vistas próprias e três reflexos: costas nunca usam uma pose de lado.
   const views = [
     [0, false],

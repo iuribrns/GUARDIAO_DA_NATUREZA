@@ -157,7 +157,7 @@
 .memory-primary,
 #final-credits .memory-primary {
   color: #fff3ce;
-  background: url("assets/botao-acao.webp") center/100% 100% no-repeat;
+  background: url("../../assets/jogo/reencontros-finais/botao-acao.webp") center/100% 100% no-repeat;
   border: 0;
   border-image: none;
   border-radius: 0;
@@ -224,7 +224,7 @@
   padding: 18px;
   background:
     linear-gradient(#234b3340, #234b3355),
-    url("assets/cenario-final.webp") center/cover;
+    url("../../assets/jogo/reencontros-finais/cenario-final.webp") center/cover;
 }
 .credits-landscape header {
   position: relative;
@@ -247,7 +247,7 @@
   content: "";
   position: absolute;
   inset: -18px;
-  background: url("assets/cenario-final.webp") center/cover;
+  background: url("../../assets/jogo/reencontros-finais/cenario-final.webp") center/cover;
   filter: blur(14px);
   z-index: -1;
 }

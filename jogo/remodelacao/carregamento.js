@@ -55,7 +55,7 @@
     const node = root();
     node.className = "remodel-loading";
     node.hidden = false;
-    node.innerHTML = `<div class="remodel-load-center"><img class="remodel-load-logo" src="../raizes/assets/titulo.webp" width="1600" height="667" alt="Guardião da Natureza"><p class="eyebrow">PREPARANDO A TRILHA</p><h1>Carregando…</h1><h2>${names[id - 1]}</h2><div class="remodel-load-track" role="progressbar" aria-label="Carregamento da fase" aria-valuemin="0" aria-valuemax="100"><span data-load-fill></span></div><strong data-load-count></strong><p data-load-status></p><div class="remodel-load-tip"><strong>DICA DA FLORA</strong><p>${tips[id - 1]}</p></div><a class="remodel-retry" href="${location.href}" hidden>Tentar novamente</a></div>`;
+    node.innerHTML = `<div class="remodel-load-center"><img class="remodel-load-logo" src="../../assets/jogo/raizes/titulo.webp" width="1600" height="667" alt="Guardião da Natureza"><p class="eyebrow">PREPARANDO A TRILHA</p><h1>Carregando…</h1><h2>${names[id - 1]}</h2><div class="remodel-load-track" role="progressbar" aria-label="Carregamento da fase" aria-valuemin="0" aria-valuemax="100"><span data-load-fill></span></div><strong data-load-count></strong><p data-load-status></p><div class="remodel-load-tip"><strong>DICA DA FLORA</strong><p>${tips[id - 1]}</p></div><a class="remodel-retry" href="${location.href}" hidden>Tentar novamente</a></div>`;
     document.body.dataset.loadingState = "loading";
     render();
   }

@@ -1,6 +1,6 @@
 @font-face {
   font-family: Lilita;
-  src: url("../../tela-inicial/nova-versao/assets/lilita-one.ttf")
+  src: url("../../assets/tela-inicial/nova-versao/lilita-one.ttf")
     format("truetype");
   font-display: swap;
 }
@@ -10,7 +10,7 @@
   --paper: #f5ebcd;
   --gold: #d2ad65;
   --green: #25563b;
-  --wood: url("../encontros-da-floresta/assets/madeira.svg");
+  --wood: url("../../assets/jogo/encontros-da-floresta/madeira.svg");
   font-family: system-ui, sans-serif;
   color: var(--ink);
 }
@@ -61,7 +61,7 @@ a svg {
 .backdrop {
   position: fixed;
   inset: 0;
-  background: url("../arte-viva/assets/inicio.webp") center/cover no-repeat;
+  background: url("../../assets/jogo/arte-viva/inicio.webp") center/cover no-repeat;
 }
 .view {
   position: absolute;
@@ -621,7 +621,7 @@ a svg {
 .demo-scene {
   position: relative;
   min-height: 230px;
-  background: url("../arte-viva/assets/inicio.webp") 78% 75% / auto 140%;
+  background: url("../../assets/jogo/arte-viva/inicio.webp") 78% 75% / auto 140%;
   border-radius: 20px;
   border: 2px solid #9caa73;
   overflow: hidden;

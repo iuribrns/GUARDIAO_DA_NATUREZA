@@ -35,7 +35,7 @@
       line: "A cidade ganhou jardins, energia limpa e coleta seletiva. Kai e Luciana celebram a comunidade.",
     },
   ];
-  const artBase = new URL("../reencontros-finais/assets/", base),
+  const artBase = new URL("../../assets/jogo/reencontros-finais/", base),
     icons = ["fogo", "agua", "pata", "cuidar", "solar"],
     colors = ["vermelho", "azul", "amarelo", "verde", "violeta"],
     pending = new Map();
@@ -82,7 +82,7 @@
     $("return-ally").textContent = "Reencontro com " + v.npc;
     $("return-count").textContent = index + 1 + " de 5";
     $("return-icon").src = new URL(
-      "../remodelacao/assets/icones/" + icons[index] + ".webp",
+      "../../assets/jogo/remodelacao/icones/" + icons[index] + ".webp",
       base,
     ).href;
     $("return-crystals").innerHTML = colors

@@ -15,7 +15,7 @@
   pointer-events: none;
 }
 .map-hud .map-hud-card {
-  --hud-plaque: url("assets/placa-ativo.webp");
+  --hud-plaque: url("../../assets/jogo/mapa-hud/placa-ativo.webp");
   position: relative;
   display: flex;
   align-items: center;
@@ -52,10 +52,10 @@
 }
 .map-hud-card[data-region-state="recuperada"],
 .map-hud-card[data-tree-state="restaurada"] {
-  --hud-plaque: url("assets/placa-concluido.webp");
+  --hud-plaque: url("../../assets/jogo/mapa-hud/placa-concluido.webp");
 }
 .map-hud-card[data-region-state="bloqueada"] {
-  --hud-plaque: url("assets/placa-bloqueado.webp");
+  --hud-plaque: url("../../assets/jogo/mapa-hud/placa-bloqueado.webp");
 }
 .map-hud-card > img {
   flex: none;

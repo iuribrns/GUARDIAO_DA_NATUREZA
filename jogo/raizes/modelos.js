@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const A = RaizesPersonagens,
-    base = new URL("../vida-natural/assets/", document.currentScript.src);
+    base = new URL("../../assets/jogo/vida-natural/", document.currentScript.src);
   const phase = location.pathname.includes("/floresta-viva/")
     ? 1
     : Number(new URLSearchParams(location.search).get("fase") || 2);

@@ -1,13 +1,16 @@
-# Código atual
+# Controladores atuais
 
-| Arquivo                          | Responsabilidade                               |
-| -------------------------------- | ---------------------------------------------- |
-| `menu.js`                        | Telas inicial, configurações, Sobre e seleção. |
-| `mapa.js`                        | Ilha de seleção e restauração.                 |
-| `floresta.js`, `campanha.js`     | Controladores das cinco fases.                 |
-| `folhas.js`, `transicoes.js`     | Folhas e passagem entre telas.                 |
-| `renderizacao.js`, `natureza.js` | Camadas, água, vegetação e caches.             |
-| `rotas.js`, `disposicao.js`      | Cliente das rotas e caminhos dos cenários.     |
-| `assets/` e atlas                | Artes atuais.                                  |
+O jogo usa estas fontes na composição das entradas de `jogo/viva/`, `jogo/floresta-viva/` e `jogo/jornada/`.
 
-As entradas HTML ficam em `../viva/`, `../floresta-viva/` e `../jornada/`. Os módulos compartilhados mantêm seus caminhos nas demais pastas de `jogo/`. Para executar, compilar ou testar, consulte o [guia de desenvolvimento](../../desenvolvimento/README.md).
+- `floresta.js`: exploração e objetivos da primeira fase.
+- `campanha.js`: exploração e objetivos das fases 2 a 5.
+- `kai.js`: animações, trajes e equipamentos de Kai.
+- `rotas.js`: cálculo de caminhos sem bloquear a interface.
+- `renderizacao.js`, `natureza.js` e `disposicao.js`: composição e organização dos cenários.
+- `menu.js` e `folhas.js`: composição do mapa, navegação e efeitos do menu.
+
+As artes desses módulos estão em [`assets/jogo/trilhas-vivas/`](../../assets/jogo/trilhas-vivas/) e nas demais pastas de recursos compartilhados. As transições e o carregamento ativos ficam em `jogo/brisa-suave/` e `jogo/remodelacao/`.
+
+Os controladores antigos de mapa, transição e carregamento foram preservados em [`projeto/arquivo/jogo/trilhas-vivas/`](../../projeto/arquivo/jogo/trilhas-vivas/). Eles não são publicados nem usados pela versão atual.
+
+Testes e medições ficam em [`projeto/desenvolvimento/trilhas-vivas/`](../../projeto/desenvolvimento/trilhas-vivas/).
