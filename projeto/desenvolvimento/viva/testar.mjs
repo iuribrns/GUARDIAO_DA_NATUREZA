@@ -37,6 +37,7 @@ try {
   const cases = [
     "projeto/desenvolvimento/validacao/jogo/vida-natural/validacao/fisica.cjs",
     "projeto/desenvolvimento/trilhas-vivas/colisoes.cjs",
+    "projeto/desenvolvimento/trilhas-vivas/passagens-fauna.cjs",
     "projeto/desenvolvimento/reencontro/flora.cjs",
     "projeto/desenvolvimento/brisa-suave/transicoes.cjs",
     "projeto/desenvolvimento/brisa-suave/carregamento.cjs",
@@ -94,6 +95,7 @@ try {
       const child = spawn(
         process.execPath,
         file.endsWith("tela-fixa/verificar.cjs") ||
+          file.endsWith("trilhas-vivas/passagens-fauna.cjs") ||
           file.endsWith("brisa-suave/carregamento.cjs") ||
           file.endsWith("brisa-suave/portal.cjs") ||
           file.endsWith("mapa-hud/verificar.cjs") ||

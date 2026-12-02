@@ -195,6 +195,55 @@ for (let id = 2; id <= 5; id++) {
     );
   }
   if (id === 3) {
+    const passages = [
+      ["portão lateral do mico", { x: 760, y: 94 }, { x: 820, y: 94 }],
+      ["portão lateral do mico", { x: 760, y: 110 }, { x: 820, y: 110 }],
+      ["portão frontal do mico", { x: 945, y: 185 }, { x: 945, y: 138 }],
+      ["portão oeste", { x: 325, y: 490 }, { x: 325, y: 430 }],
+      ["portão sul", { x: 450, y: 533 }, { x: 510, y: 533 }],
+      ["portão sul", { x: 450, y: 553 }, { x: 510, y: 553 }],
+      ["portão leste", { x: 990, y: 475 }, { x: 990, y: 530 }],
+      ["interior do cercado leste", { x: 1010, y: 455 }, { x: 1170, y: 455 }],
+    ];
+    nav.setDynamic(data.tasks.filter((t) => t.type === "cage"));
+    for (const [name, a, b] of passages) {
+      for (const [from, to] of [
+        [a, b],
+        [b, a],
+      ]) {
+        assert.ok(
+          nav.walkable(from) && nav.walkable(to),
+          name + ": chão livre nos dois lados",
+        );
+        assert.ok(
+          nav.visible(from, to),
+          name + ": abertura comporta os pés de Kai",
+        );
+        const position = { ...from };
+        for (let i = 0; i < 200 && g.distance(position, to) > 0.1; i++) {
+          const d = g.distance(position, to),
+            step = Math.min(2, d);
+          assert.ok(
+            g.move(
+              position,
+              ((to.x - position.x) / d) * step,
+              ((to.y - position.y) / d) * step,
+              (p) => nav.walkable(p),
+            ) > 0,
+            name + ": travessia sem prender na quina",
+          );
+        }
+        assert.ok(
+          g.distance(position, to) < 0.1,
+          name + ": entrada e saída completas",
+        );
+        const path = nav.route(from, to);
+        assert.ok(
+          path.length && g.distance(path.at(-1), to) < 0.1,
+          name + ": clique chega ao destino exato",
+        );
+      }
+    }
     assert.equal(
       data.tasks.filter((t) => t.speciesKey).length,
       9,
