@@ -77,6 +77,7 @@ async function buttonSkin(p, state) {
         b = button.getBoundingClientRect(),
         a = art.getBoundingClientRect();
       return {
+        outline: getComputedStyle(button).outlineStyle,
         position: getComputedStyle(button).position,
         edges: [a.x - b.x, a.y - b.y, a.right - b.right, a.bottom - b.bottom],
         hover: button.matches(":hover"),
@@ -87,6 +88,7 @@ async function buttonSkin(p, state) {
     result.position !== "static" && result.edges.every((v) => Math.abs(v) < 1),
     state + ": " + JSON.stringify(result),
   );
+  assert.equal(result.outline, "none", state + ": sem borda de seleção");
 }
 (async () => {
   const b = await chromium.launch({

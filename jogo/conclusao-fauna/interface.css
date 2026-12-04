@@ -210,8 +210,7 @@ body #vitoria.conclusao-fauna .fauna-next-frame {
   --ck-y: calc(var(--fauna-button-height) * 100 / 233);
 }
 body #vitoria.conclusao-fauna .resumo-proximo:focus-visible {
-  outline: 3px solid #2e7040;
-  outline-offset: 2px;
+  outline: none;
 }
 @media (orientation: landscape) and (max-height: 540px) {
   body dialog#vitoria.conquista-panel.conclusao-fauna {

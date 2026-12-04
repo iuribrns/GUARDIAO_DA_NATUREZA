@@ -332,7 +332,8 @@
       wrapper = document.createElement("span");
     wrapper.className = "hud-meter";
     wrapper.setAttribute("aria-hidden", "true");
-    wrapper.innerHTML = `<span class="hud-meter-fill">${art(phase === 4 ? "preenchimento-verde" : "preenchimento-azul", [0, 0, 1774, 220])}</span>${art("trilho-vazio", [0, 0, 1774, 220], "hud-meter-track")}`;
+    const fill = phase === 4 ? "preenchimento-verde" : "preenchimento-azul";
+    wrapper.innerHTML = `<span class="hud-meter-fill">${art(fill, atlas[fill].bounds, "", "none")}</span>${art("trilho-vazio", [0, 0, 1774, 220], "hud-meter-track")}`;
     meter.insertAdjacentElement("afterend", wrapper);
     meter.classList.add("hud-native-meter");
     const update = () =>

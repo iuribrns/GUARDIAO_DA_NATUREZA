@@ -65,6 +65,7 @@ try {
     "projeto/desenvolvimento/cinco-missoes/verificar.cjs",
     "projeto/desenvolvimento/recomeco/verificar.cjs",
     "projeto/desenvolvimento/conquista-viva/verificar.cjs",
+    "projeto/desenvolvimento/conquista-viva/agua.cjs",
     "projeto/desenvolvimento/conquista-viva/passagem.cjs",
     "projeto/desenvolvimento/trilhas-vivas/campanha.cjs",
     "projeto/desenvolvimento/tela-fixa/verificar.cjs",
