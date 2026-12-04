@@ -354,7 +354,8 @@ body.remodelacao :is(#intro, #conversa).ra-talk.remodel-talk .remodel-action {
   min-height: 44px;
   margin: 0 !important;
   padding: 8px 28px !important;
-  background: url("../../assets/jogo/remodelacao/ui/botao-acao.webp") center/100% 100% no-repeat !important;
+  background: url("../../assets/jogo/remodelacao/ui/botao-acao.webp")
+    center/100% 100% no-repeat !important;
   border: 0 !important;
   box-shadow: none !important;
   color: #fff3ce !important;
@@ -438,7 +439,8 @@ body #jogo #loading.remodel-loading:not([hidden]) {
   translate: none !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: #123f2c url("../../assets/jogo/remodelacao/loading/fundo.webp") center/cover no-repeat !important;
+  background: #123f2c url("../../assets/jogo/remodelacao/loading/fundo.webp")
+    center/cover no-repeat !important;
   color: #fff3c7;
   box-shadow: none !important;
   overflow: hidden;
@@ -487,8 +489,8 @@ body #jogo #loading.remodel-loading:not([hidden]) {
   width: min(48vw, 620px);
   height: 58px;
   flex: none;
-  background: url("../../assets/jogo/remodelacao/ui/trilho-carregamento.webp") center/100% 100%
-    no-repeat;
+  background: url("../../assets/jogo/remodelacao/ui/trilho-carregamento.webp")
+    center/100% 100% no-repeat;
   box-sizing: border-box;
   padding: 17px 31px;
 }
@@ -772,4 +774,12 @@ body[data-loading-state="error"] #loading h1 {
     strong {
     font-size: 24px;
   }
+}
+/* O cenário recebe foco para os comandos, sem desenhar uma moldura na tela. */
+body #jogo #cenario,
+body #jogo #cenario:is(:focus, :focus-visible, :active) {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
 }

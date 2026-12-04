@@ -72,6 +72,7 @@ try {
     "projeto/desenvolvimento/reencontros-finais/verificar.cjs",
     "projeto/desenvolvimento/remodelacao/verificar.cjs",
     "projeto/desenvolvimento/revisao-total/controles.cjs",
+    "projeto/desenvolvimento/revisao-total/foco-cenario.cjs",
     "projeto/desenvolvimento/conclusao-fauna/verificar.cjs",
   ];
   const resume = process.argv
@@ -104,6 +105,7 @@ try {
           file.endsWith("validacao/subpasta.cjs") ||
           file.endsWith("remodelacao/verificar.cjs") ||
           file.endsWith("revisao-total/controles.cjs") ||
+          file.endsWith("revisao-total/foco-cenario.cjs") ||
           file.endsWith("conclusao-fauna/verificar.cjs")
           ? [file]
           : [
